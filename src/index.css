@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Semantic brand & surface palette */
+  --color-whatsapp: #15803D;
+  --color-on-whatsapp: #FFFFFF;
+  --color-success: #16A34A;
+  --color-on-success: #272727;
+  --color-accent-crimson: #F87171;
+
+  --color-dark-primary: #DC2626;
+  --color-dark-on-primary: #FFFFFF;
+  --color-dark-primary-container: #991B1B;
+  --color-dark-on-primary-container: #FEE2E2;
+  --color-dark-secondary: #F59E0B;
+  --color-dark-on-secondary: #11131B;
+  --color-dark-secondary-container: #451A03;
+  --color-dark-on-secondary-container: #FDE68A;
+  --color-dark-background: #0B0C10;
+  --color-dark-on-background: #F8FAFC;
+  --color-dark-surface: #0B0C10;
+  --color-dark-surface-container-lowest: #08090C;
+  --color-dark-surface-container-low: #12141C;
+  --color-dark-surface-container: #181B25;
+  --color-dark-surface-container-high: #1F2330;
+  --color-dark-surface-container-highest: #272C3C;
+  --color-dark-on-surface: #F8FAFC;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #475569;
+  --color-dark-outline-variant: #272C3C;
+  --color-dark-error: #F87171;
+  --color-dark-on-error: #450A0A;
+
+  /* Typography families */
+  --font-display: "Anton", sans-serif;
+  --font-script: "Permanent Marker", sans-serif;
+  --font-headline: "Oswald", sans-serif;
+  --font-title: "Oswald", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "JetBrains Mono", monospace;
+
+  /* Spacing tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 80px;
+  --spacing-page-margin: 32px;
+
+  /* Radius scale */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Transition tokens */
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: #0B0C10;
+    color: #F8FAFC;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.purple-ambient-light {
+  background:
+    radial-gradient(ellipse 720px 460px at 78% 24%, rgba(147, 51, 234, 0.32), transparent 68%),
+    radial-gradient(ellipse 520px 380px at 18% 72%, rgba(192, 132, 252, 0.18), transparent 68%);
+}
+
+.purple-card-glow {
+  border-color: rgba(168, 85, 247, 0.65);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 56px rgba(168, 85, 247, 0.32),
+    inset 0 1px 0 rgba(216, 180, 254, 0.25);
+}
+
+.purple-badge {
+  background: rgba(147, 51, 234, 0.22);
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  color: #E9D5FF;
+}
+
+dialog::backdrop {
+  background: rgba(8, 9, 12, 0.82);
+  backdrop-filter: blur(4px);
+}

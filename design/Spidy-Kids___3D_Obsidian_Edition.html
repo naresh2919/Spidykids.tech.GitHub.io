@@ -1,0 +1,947 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spidy-Kids — 3D Obsidian Edition</title>
+  <link rel="icon" type="image/jpeg" href="../../images/spidy_kids_logo.jpg">
+  <link rel="apple-touch-icon" href="../../images/spidy_kids_logo.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e54b72139e60c9e8===../../design-systems/zenvyra-obsidian/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'whatsapp': '#15803D',
+        'on-whatsapp': '#FFFFFF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'accent-crimson': '#F87171',
+        'light-primary': '#B91C1C',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#DC2626',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#991B1B',
+        'dark-on-primary-container': '#FEE2E2',
+        'dark-secondary': '#F59E0B',
+        'dark-on-secondary': '#11131B',
+        'dark-secondary-container': '#451A03',
+        'dark-on-secondary-container': '#FDE68A',
+        'dark-background': '#0B0C10',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B0C10',
+        'dark-surface-container-lowest': '#08090C',
+        'dark-surface-container-low': '#12141C',
+        'dark-surface-container': '#181B25',
+        'dark-surface-container-high': '#1F2330',
+        'dark-surface-container-highest': '#272C3C',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#272C3C',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'script': ['"Permanent Marker"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Oswald"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'script-lg': ['40px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+        'script-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-md': ['44px', { lineHeight: '48px', letterSpacing: '1.0px', fontWeight: '400' }],
+        'display-md-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Oswald:wght@600;700&amp;family=Permanent+Marker&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background: rgba(8, 9, 12, 0.8);
+    }
+    .purple-ambient-light {
+      background:
+        radial-gradient(ellipse 720px 460px at 78% 24%, rgba(147, 51, 234, 0.32), transparent 68%),
+        radial-gradient(ellipse 520px 380px at 18% 72%, rgba(192, 132, 252, 0.18), transparent 68%);
+    }
+    .purple-card-glow {
+      border-color: rgba(168, 85, 247, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 56px rgba(168, 85, 247, 0.32), inset 0 1px 0 rgba(216, 180, 254, 0.25);
+    }
+    .purple-badge {
+      background: rgba(147, 51, 234, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #E9D5FF;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Dark Obsidian Header -->
+    <header class="sticky top-0 z-40 bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-3.5 md:py-4 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFvQQfAtKmcDdb_Hi14o5JMtW8OmW6FvaefYusXr2d-rNuXAXHzURH-Ctxbi6V_3962iRF72TurO7t0Jun23ZOb7bIIJ1BIe7lk-5Rzp_iuGFTSkCRQBEfTHkhK8Nw-j2olrFJ5eLiKM-5uLRRf1ZBYpdq3jsRz-0cZkWhb08S73Exko_y4KxfIchLHLsL6XmOmToOUbLCUIleAEOAXRHixBI74lGKTU2HGPt8hdVD7r5Dty-sn8iMiw" alt="Spidy-Kids logo" class="w-10 h-10 rounded-sm object-cover border border-dark-outline-variant shrink-0" data-stitch-original-src="f090acf2ebf8606a===../../images/spidy_kids_logo.jpg">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface uppercase tracking-wider leading-tight">Spidy-Kids</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-dark-secondary">MADURAI · 3D STUDIO</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#work" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">SERVICES</a>
+          <a href="#board" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">RECENT WORK</a>
+          <a href="#portfolio" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">DEVELOPER</a>
+          <a href="#pricing" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">PRICING</a>
+          <a href="#contact" data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson hover:text-dark-secondary transition-colors duration-state-change">#BUILDWITHSPIDYKIDS</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openDialog(&#39;studentDialog&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 sm:py-2.5 rounded-sm bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-body text-label-lg transition-transform duration-state-change ease-state-change hover:border-dark-primary hover:-translate-y-0.5">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Student form</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openDialog(&#39;clientDialog&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 sm:py-2.5 rounded-sm bg-dark-primary text-dark-on-primary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-dark-primary-container hover:-translate-y-0.5">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Client form</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Cinematic 3D Hero Section -->
+      <section class="relative overflow-hidden bg-dark-surface border-b border-dark-outline-variant">
+        <!-- Full-bleed 3D Hero Visual with Left Scrim & Subtle Purple Lighting -->
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGBDkYBqC954aUplBd9vdp5wprtIkAYPp3ia_YptVGNYjHI7RdVsXnC-_pugUFMbYzrrrWDQG_4VEFSdttF9F7JwpD44nhpdah4gaUX68r8LzkGKx2XIyffVtv-pMLY_XVor2a5iCyTKWkknodKZ4XhWv5wiGmWKgc3mNMuFkcblt1-eR46Gyo9xsfLoRgv5tTHNDcm3XYoCabHvdNViqHVGrCJvyyCQk1te6Ys36WuNoVS-6nbcN-dQ" alt="3D rendered dark obsidian software engineering core with crimson and amber energy filaments" class="w-full h-full object-cover object-right opacity-85" data-stitch-original-src="326124c645193944===../../images/zenvyra_hero_3d.jpg">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark-surface via-dark-surface/90 to-dark-surface/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-dark-surface/40"></div>
+          <div class="absolute inset-0 purple-ambient-light pointer-events-none"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-secondary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">OPEN FOR NEW PROJECTS · MADURAI</span>
+            </div>
+
+            <div class="flex flex-col">
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface uppercase tracking-wide">
+                IDEAS INTO DIGITAL
+              </h1>
+              <span data-design-text-token="script-lg" class="font-script text-script-lg-mobile lg:text-script-lg text-accent-crimson -mt-1">
+                Built with Purpose
+              </span>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty pt-gutter-xs">
+              Spidy-Kids builds final year and mini projects for students, and full web and software experiences for businesses and startups — engineered with precision and ready to ship.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="https://wa.me/916379376791" target="_blank" rel="noopener" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-sm bg-dark-primary text-dark-on-primary font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:bg-dark-primary-container hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">START A PROJECT</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+
+              <a href="#work" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-sm bg-dark-surface-container-low/80 text-dark-on-surface border border-dark-primary font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:bg-dark-primary-container/30 hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">EXPLORE SERVICES</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-lg w-full border-t border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-dark-secondary text-title-md" aria-hidden="true">flag</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Clear project milestones</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-accent-crimson text-title-md" aria-hidden="true">code</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Practical, explainable builds</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-dark-secondary text-title-md" aria-hidden="true">description</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Source + docs handover</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Interactive Portfolio Card -->
+          <div class="lg:col-span-5">
+            <a href="https://naresh2919.github.io/" target="_blank" rel="noopener" aria-label="Open Naresh Krishnan personal portfolio" class="block bg-dark-surface-container-low/95 border border-dark-primary rounded-xl p-gutter-md purple-card-glow transition-transform duration-state-change ease-state-change hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-dark-secondary text-body-md" aria-hidden="true">rocket_launch</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">DEVELOPER PORTFOLIO · LIVE</span>
+                </div>
+                <span class="w-8 h-8 rounded-sm bg-dark-primary text-dark-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+
+              <div class="bg-dark-surface-container-lowest rounded-lg border border-dark-outline-variant overflow-hidden">
+                <div class="px-gutter-md py-2 bg-dark-surface-container border-b border-dark-outline-variant flex items-center gap-gutter-sm">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-dark-primary"></span>
+                    <span class="w-2 h-2 rounded-full bg-dark-secondary"></span>
+                    <span class="w-2 h-2 rounded-full bg-dark-outline"></span>
+                  </div>
+                  <div class="flex-1 bg-dark-surface-container-low rounded-sm px-2.5 py-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">naresh2919.github.io</span>
+                  </div>
+                </div>
+
+                <!-- Cosmic 3D Rocket & Astronaut Portfolio Stage -->
+                <div class="relative min-h-[280px] flex flex-col justify-between p-gutter-lg overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjEZDqp-ysORnwVDlz_i52ABJtvdMVgsy_jT2WvozYIISx8wZvgSeooF0NTH-Wdy_YXNVqP7Xsy-gFuijT4PvgiAYjQOp7zu6COrQiAhR9sjMhKlTeujJZ8X9T_V3BTIz5nucPfwvaIEDZ1zZ9ieNSiGP8hCP45SeaPWnmsTxYVhzfdi0wBTXUklz7fDiE9FONfnjjipRoSHIGsVsYS8aWOTf2-O_MXiHwFMvFuaGJ_P2LHy5p99ZP-5I" alt="3D cosmic rocket and astronaut in glowing purple nebula" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="4ac30b7dbc555503===../../uploads/image-1bbdbe.png">
+                  <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/75 to-dark-surface-container-lowest/25"></div>
+                  <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/90 via-dark-surface-container-lowest/45 to-transparent"></div>
+
+                  <div class="relative z-10 flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-sm purple-badge font-label text-label-sm">HELLO, I&#39;M NARESH</span>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-lowest/85 border border-dark-outline-variant font-label text-label-sm text-dark-secondary">3D · CLOUD</span>
+                  </div>
+
+                  <div class="relative z-10 flex flex-col gap-gutter-sm pt-12">
+                    <div data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">
+                      Building digital <span class="text-accent-crimson">things that matter.</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant max-w-sm">
+                      UI/UX systems, AWS cloud architecture, and full-stack software delivery from Madurai.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-sm purple-badge font-label text-label-sm">UI/UX DEVELOPER</span>
+                      <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-sm purple-badge font-label text-label-sm">AWS CLOUD DEVELOPER</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-gutter-md px-1 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Naresh Krishnan</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">UI/UX Developer · AWS Cloud Developer</div>
+                </div>
+                <span data-design-text-token="label-md" class="px-3 py-1.5 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-md">OPEN PORTFOLIO ↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Who We Build For (With 3D Graphics) -->
+      <section id="work" class="py-section bg-dark-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary uppercase tracking-wider">01 / WHO WE BUILD FOR</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface uppercase">Not just a college projects shop.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Spidy-Kids started with student projects — it now also takes on client work for businesses and startups that need something built right.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Students with 3D Graphic -->
+            <article class="h-full bg-dark-surface-container-low border border-dark-outline-variant rounded-lg overflow-hidden flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-dark-primary">
+              <div>
+                <div class="w-full h-48 overflow-hidden border-b border-dark-outline-variant bg-dark-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX51UtpaHgQn4nqIRrLky_cyZMa8BrvN_qN7L4Do9CC7i-JttzlgM55tPoV_RFcMAbqGpoFBByzx2gyniP0Xgm6muLQk3c4zQcPcE26VwlYyyRO9klJn5KjRBbnpMHNVnUwaY6OSI40xShfxjnobrWKBdmNw4QwVWMi7U3HHZTLYp6bXlDepDjzZJzWx-PIUpwRBeWZAxjeIll-5p0uc8ZbdQKQlmqIf3t1ooZjEvK47waemNaYoMyC0rQfQ" alt="3D isometric render of AI and software engineering kit" class="w-full h-full object-cover" data-stitch-original-src="c59ef1c6662d6af2===../../images/zenvyra_student_3d.jpg">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Students</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Final year and mini projects, built, documented, and defended with you.</p>
+                  <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-dark-surface-container text-accent-crimson font-label text-label-sm">CSE</span>
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-dark-surface-container text-accent-crimson font-label text-label-sm">IT</span>
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-dark-surface-container text-accent-crimson font-label text-label-sm">CSD</span>
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-dark-surface-container text-accent-crimson font-label text-label-sm">AIML</span>
+                    <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-sm bg-dark-surface-container text-accent-crimson font-label text-label-sm">ECE</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">20% ID DISCOUNT</span>
+                <button type="button" onclick="openDialog(&#39;studentDialog&#39;)" class="inline-flex items-center gap-1 text-accent-crimson font-body text-label-lg hover:underline">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Submit topic</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Businesses with 3D Graphic -->
+            <article class="h-full bg-dark-surface-container-low border border-dark-outline-variant rounded-lg overflow-hidden flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-dark-primary">
+              <div>
+                <div class="w-full h-48 overflow-hidden border-b border-dark-outline-variant bg-dark-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuGrvEj2N4RR1g6gjHeGobNawjKACHRIj9rnIyi5ZxNCg7mUGCLmp-Xlw_mSqpSdujpLOSWx5rqtEIhbCbv35r0vg8GIfTXiIchwezlSsyCO0MOGX1HV4hWdYkWsMlvMD5-fwEj4fF1BTCyU7Tjoo6hFws3lukquOGsUPyK__P23Dn49gKX46qOa1qXzyVyM7nq20XyAD6qjXSKjQNS795pYOftUlmTsg5J0QK9aNs5v0qekiDGS0NgBBEWyQ" alt="3D isometric render of full-stack web and cloud architecture" class="w-full h-full object-cover" data-stitch-original-src="f5ba3c174c20e088===../../images/zenvyra_business_3d.jpg">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Businesses</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Websites, internal tools, and full-stack apps for small businesses that need a working product, not a mockup.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">CUSTOM SCOPE</span>
+                <button type="button" onclick="openDialog(&#39;clientDialog&#39;)" class="inline-flex items-center gap-1 text-accent-crimson font-body text-label-lg hover:underline">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Request quote</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Startups -->
+            <article class="h-full bg-dark-surface-container-low border border-dark-outline-variant rounded-lg overflow-hidden flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-dark-secondary">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="w-12 h-12 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">rocket_launch</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Startups &amp; MVPs</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">MVPs and early-stage builds — scoped lean so you can test the idea with real users before scaling it up.</p>
+                <div class="bg-dark-surface-container border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs mt-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">RAPID DELIVERY</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Weekly builds, clean Git handover, and cloud deployment included.</span>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-dark-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">LEAN MVP</span>
+                <button type="button" onclick="openDialog(&#39;clientDialog&#39;)" class="inline-flex items-center gap-1 text-dark-secondary font-body text-label-lg hover:underline">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Scope MVP</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Recent Work Kanban Board -->
+      <section id="board" class="py-section bg-dark-surface-container-low border-y border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="max-w-xl flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson uppercase tracking-wider">02 / RECENT WORK</span>
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface uppercase">What&#39;s moving through right now.</h2>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary tabular-nums">5 ACTIVE &amp; SHIPPED TICKETS</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+            <!-- IN PROGRESS -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between px-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson">IN PROGRESS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface">2</span>
+              </div>
+
+              <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">ZV-021</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Inventory tracker</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Flask + MongoDB app for a retail client.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-high text-accent-crimson font-label text-label-sm">Flask</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-high text-accent-crimson font-label text-label-sm">MongoDB</span>
+                </div>
+              </article>
+
+              <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">ZV-022</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Final year ML project</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance">Prediction model + IEEE report, CSE final year.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-high text-accent-crimson font-label text-label-sm">Python</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-high text-accent-crimson font-label text-label-sm">ML</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- REVIEW -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between px-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">REVIEW</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface">1</span>
+              </div>
+
+              <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">ZV-019</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Business landing page</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Marketing site + contact flow for a local business.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-high text-dark-secondary font-label text-label-sm">Frontend</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- SHIPPED -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between px-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">SHIPPED</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface">2</span>
+              </div>
+
+              <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">ZV-014 · DELIVERED</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Mini project — attendance system</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Java + SQL, delivered a week ahead of submission.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">Java</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">SQL</span>
+                </div>
+              </article>
+
+              <article class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">ZV-011 · DELIVERED</span>
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Logistics quote tool</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Internal quoting tool for a logistics client.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">AWS</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Developer Portfolio Spotlight -->
+      <section id="portfolio" class="relative overflow-hidden py-section bg-dark-surface">
+        <div class="absolute inset-0 purple-ambient-light pointer-events-none"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary uppercase tracking-wider">THE PERSON BEHIND SPIDY-KIDS</span>
+            <div class="flex flex-col">
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface uppercase">MEET THE DEVELOPER</h2>
+              <span data-design-text-token="script-lg" class="font-script text-script-lg-mobile md:text-script-lg text-accent-crimson -mt-1">Naresh Krishnan</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-sm purple-badge font-label text-label-sm">UI/UX DEVELOPER</span>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-sm purple-badge font-label text-label-sm">AWS CLOUD DEVELOPER</span>
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant">FULL STACK</span>
+            </div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              Spidy-Kids is the studio. I&#39;m a UI/UX Developer and AWS Cloud Developer — crafting high-craft interfaces, scalable cloud backends, and production builds beyond the agency.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://naresh2919.github.io/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-sm bg-dark-primary text-dark-on-primary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-dark-primary-container hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Explore My Portfolio</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-label-lg transition-transform duration-state-change ease-state-change hover:border-dark-primary hover:-translate-y-0.5">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Work with Spidy-Kids</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <a href="https://naresh2919.github.io/" target="_blank" rel="noopener" aria-label="Open Naresh Krishnan personal portfolio" class="block bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-gutter-md purple-card-glow transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-dark-primary">
+              <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-dark-outline-variant">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+                </div>
+                <div class="flex-1 bg-dark-surface-container rounded-sm px-3 py-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">naresh2919.github.io</span>
+                </div>
+              </div>
+
+              <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary tracking-wider">PERSONAL PORTFOLIO / 01</span>
+                <div data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface uppercase">
+                  UI/UX Developer &amp; <span class="text-accent-crimson">AWS Cloud Developer.</span>
+                </div>
+                <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+                  <div>
+                    <div data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface tabular-nums">20+</div>
+                    <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">BUILDS</div>
+                  </div>
+                  <div>
+                    <div data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Madurai</div>
+                    <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">BASE</div>
+                  </div>
+                  <div>
+                    <div data-design-text-token="title-md" class="font-headline text-title-md text-dark-secondary">Open</div>
+                    <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">STATUS</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">MY WORK · MY JOURNEY</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson">OPEN ↗</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Pricing -->
+      <section id="pricing" class="py-section bg-dark-surface-container-low border-t border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-xl flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson uppercase tracking-wider">03 / PRICING</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface uppercase">Simple rates, one student discount.</h2>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+            <!-- For Students -->
+            <div class="p-gutter-xl flex flex-col justify-between gap-gutter-lg border-b md:border-b-0 md:border-r border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson">FOR STUDENTS</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Final year &amp; mini projects</h3>
+
+                <div class="divide-y divide-dark-outline-variant pt-gutter-sm">
+                  <div class="py-4 flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Mini project</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">1–2 week build</div>
+                    </div>
+                    <span data-design-text-token="title-lg" class="font-label text-title-lg text-dark-secondary tabular-nums">₹4,000+</span>
+                  </div>
+                  <div class="py-4 flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Final year project</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Build + report + PPT</div>
+                    </div>
+                    <span data-design-text-token="title-lg" class="font-label text-title-lg text-dark-secondary tabular-nums">₹5,000+</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">school</span>
+                  <span data-design-text-token="label-md">20% off with valid student ID</span>
+                </span>
+                <button type="button" onclick="openDialog(&#39;studentDialog&#39;)" class="inline-flex items-center gap-1 text-accent-crimson font-body text-label-lg hover:underline">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Open student form</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- For Businesses -->
+            <div class="p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">FOR BUSINESSES</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Client &amp; startup builds</h3>
+
+                <div class="divide-y divide-dark-outline-variant pt-gutter-sm">
+                  <div class="py-4 flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Landing page / website</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Frontend, fast turnaround</div>
+                    </div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant shrink-0">Quote on call</span>
+                  </div>
+                  <div class="py-4 flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Full-stack app</div>
+                      <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Custom scope</div>
+                    </div>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant shrink-0">Quote on call</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-gutter-sm">
+                <button type="button" onclick="openDialog(&#39;clientDialog&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-dark-primary text-dark-on-primary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-dark-primary-container hover:-translate-y-0.5">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Send client brief</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Direct Contact -->
+      <section id="contact" class="py-section bg-dark-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-gutter-xl lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent-crimson uppercase tracking-wider">DIRECT CONTACT</span>
+              <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface uppercase">Tell us what you&#39;re building.</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+                WhatsApp is the fastest way to reach us — send your topic or brief and we&#39;ll reply with a quote.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <a href="https://wa.me/916379376791" target="_blank" rel="noopener" class="flex items-center gap-gutter-md p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-whatsapp">
+                <span class="w-11 h-11 rounded-sm bg-whatsapp text-on-whatsapp flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                </span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">WHATSAPP</div>
+                  <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface tabular-nums">+91 63793 76791</div>
+                </div>
+              </a>
+
+              <a href="tel:+916379376791" class="flex items-center gap-gutter-md p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-dark-primary">
+                <span class="w-11 h-11 rounded-sm bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+                </span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">CALL / PHONE</div>
+                  <div data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface tabular-nums">+91 63793 76791</div>
+                </div>
+              </a>
+
+              <a href="mailto:nareshkrishnan2919@gmail.com" class="flex items-center gap-gutter-md p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-dark-primary">
+                <span class="w-11 h-11 rounded-sm bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                </span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">EMAIL</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface break-all">nareshkrishnan2919@gmail.com</div>
+                </div>
+              </a>
+
+              <a href="https://instagram.com/_ls_nareshkrishnan_2919_su__" target="_blank" rel="noopener" class="flex items-center gap-gutter-md p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-dark-primary">
+                <span class="w-11 h-11 rounded-sm bg-dark-surface-container-high text-dark-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">alternate_email</span>
+                </span>
+                <div class="min-w-0">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">INSTAGRAM</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface break-all">@_ls_nareshkrishnan_2919_su__</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Portfolio CTA Banner -->
+          <div class="mt-gutter-lg bg-dark-surface-container border border-dark-primary rounded-xl p-gutter-lg md:p-gutter-xl purple-card-glow flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary uppercase tracking-wider">EXPLORE PERSONAL WORK &amp; LIVE DEMOS</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">See Naresh Krishnan&#39;s Full Developer Portfolio</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Case studies, source builds, and interactive experiments at naresh2919.github.io</p>
+            </div>
+            <a href="https://naresh2919.github.io/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-sm bg-dark-primary text-dark-on-primary font-body text-label-lg shrink-0 transition-transform duration-state-change ease-state-change hover:bg-dark-primary-container hover:-translate-y-0.5">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Open Portfolio Site</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">© 2026 Spidy-Kids, Madurai</div>
+        <div data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Student projects · Client builds · Open for work</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Student Details Modal -->
+  <dialog id="studentDialog" aria-labelledby="student-dialog-title" aria-describedby="student-dialog-desc" class="w-full max-w-lg rounded-lg bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant p-gutter-xl shadow-2xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="inline-block self-start px-3 py-1 rounded-sm bg-dark-surface-container font-label text-label-sm text-accent-crimson">STUDENT PROJECT</span>
+        <h2 id="student-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Tell us about your project</h2>
+        <p id="student-dialog-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Fill this in and we&#39;ll open WhatsApp with your details ready to send.</p>
+      </div>
+      <button type="button" onclick="closeDialog(&#39;studentDialog&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="studentForm" onsubmit="return sendToWhatsApp(event, &#39;student&#39;)" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1.5">
+        <label for="s-name" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Full name</label>
+        <input id="s-name" type="text" placeholder="Your name" required class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="s-college" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">College / institution</label>
+        <input id="s-college" type="text" placeholder="e.g. Sethu Institute of Technology" required class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Department</span>
+        <div class="flex flex-wrap gap-gutter-xs" id="deptPicker">
+          <button type="button" data-value="CSE" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">CSE</button>
+          <button type="button" data-value="IT" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">IT</button>
+          <button type="button" data-value="CSD" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">CSD</button>
+          <button type="button" data-value="AIML" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">AIML</button>
+          <button type="button" data-value="ECE" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">ECE</button>
+          <button type="button" data-value="EEE" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">EEE</button>
+          <button type="button" data-value="MECH" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">MECH</button>
+          <button type="button" data-value="CIVIL" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">CIVIL</button>
+          <button type="button" data-value="BCA &amp; MCA" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">BCA &amp; MCA</button>
+          <button type="button" data-value="Other" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Other</button>
+        </div>
+        <div id="deptOtherWrap" class="hidden pt-1">
+          <input id="s-dept-other" type="text" placeholder="Type your department" class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Project type</span>
+        <div class="flex flex-wrap gap-gutter-xs" id="typePicker">
+          <button type="button" data-value="Mini project" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Mini project</button>
+          <button type="button" data-value="Final year project" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Final year project</button>
+        </div>
+      </div>
+
+      <input type="hidden" id="s-dept">
+      <input type="hidden" id="s-type">
+
+      <div class="flex flex-col gap-1.5">
+        <label for="s-topic" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Project topic / idea</label>
+        <textarea id="s-topic" rows="2" placeholder="What&#39;s the project about? Leave blank if you need topic suggestions." class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary"></textarea>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="s-phone" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Your WhatsApp number</label>
+        <input id="s-phone" type="tel" placeholder="e.g. 9876543210" required class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <footer class="flex flex-col gap-gutter-xs pt-gutter-sm">
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-whatsapp text-on-whatsapp font-body text-label-lg">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Send details on WhatsApp</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Client Details Modal -->
+  <dialog id="clientDialog" aria-labelledby="client-dialog-title" aria-describedby="client-dialog-desc" class="w-full max-w-lg rounded-lg bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant p-gutter-xl shadow-2xl">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="inline-block self-start px-3 py-1 rounded-sm bg-dark-secondary-container font-label text-label-sm text-dark-on-secondary-container">BUSINESS / STARTUP</span>
+        <h2 id="client-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface uppercase">Tell us about your build</h2>
+        <p id="client-dialog-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Fill this in and we&#39;ll open WhatsApp with your brief ready to send.</p>
+      </div>
+      <button type="button" onclick="closeDialog(&#39;clientDialog&#39;)" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="clientForm" onsubmit="return sendToWhatsApp(event, &#39;client&#39;)" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1.5">
+        <label for="c-name" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Full name</label>
+        <input id="c-name" type="text" placeholder="Your name" required class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="c-company" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Business / company name</label>
+        <input id="c-company" type="text" placeholder="e.g. Choco Cube" required class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">What do you need built?</span>
+        <div class="flex flex-wrap gap-gutter-xs" id="ctypePicker">
+          <button type="button" data-value="Landing page / website" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Website</button>
+          <button type="button" data-value="Full-stack app" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Full-stack app</button>
+          <button type="button" data-value="Internal tool" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Internal tool</button>
+          <button type="button" data-value="MVP / startup build" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">MVP / startup</button>
+          <button type="button" data-value="Other" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Other</button>
+        </div>
+        <div id="ctypeOtherWrap" class="hidden pt-1">
+          <input id="c-type-other" type="text" placeholder="Tell us what you need built" class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Budget range (optional)</span>
+        <div class="flex flex-wrap gap-gutter-xs" id="budgetPicker">
+          <button type="button" data-value="Under ₹10,000" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Under ₹10k</button>
+          <button type="button" data-value="₹10,000–₹25,000" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">₹10k–25k</button>
+          <button type="button" data-value="₹25,000+" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">₹25k+</button>
+          <button type="button" data-value="Not sure yet" class="chip-btn px-3 py-1.5 rounded-sm border border-dark-outline-variant bg-dark-surface-container font-label text-label-md text-dark-on-surface-variant">Not sure yet</button>
+        </div>
+      </div>
+
+      <input type="hidden" id="c-type">
+      <input type="hidden" id="c-budget">
+
+      <div class="flex flex-col gap-1.5">
+        <label for="c-brief" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Brief requirements</label>
+        <textarea id="c-brief" rows="2" placeholder="What should it do? Any deadline in mind?" class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary"></textarea>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="c-phone" data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface">Your WhatsApp number</label>
+        <input id="c-phone" type="tel" placeholder="e.g. 9876543210" required class="w-full rounded-sm border-dark-outline-variant bg-dark-surface-container text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <footer class="flex flex-col gap-gutter-xs pt-gutter-sm">
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-whatsapp text-on-whatsapp font-body text-label-lg">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Send brief on WhatsApp</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    function openDialog(id) {
+      var dlg = document.getElementById(id);
+      if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    }
+    function closeDialog(id) {
+      var dlg = document.getElementById(id);
+      if (dlg && typeof dlg.close === 'function') dlg.close();
+    }
+    document.querySelectorAll('dialog').forEach(function (dlg) {
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) dlg.close();
+      });
+    });
+
+    function initChipPicker(pickerId, hiddenId, otherWrapId, otherInputId) {
+      var picker = document.getElementById(pickerId);
+      var hidden = document.getElementById(hiddenId);
+      var otherWrap = otherWrapId ? document.getElementById(otherWrapId) : null;
+      var otherInput = otherInputId ? document.getElementById(otherInputId) : null;
+      if (!picker || !hidden) return;
+
+      picker.addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        picker.querySelectorAll('.chip-btn').forEach(function (c) {
+          c.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+          c.classList.add('bg-dark-surface-container', 'text-dark-on-surface-variant', 'border-dark-outline-variant');
+        });
+        btn.classList.remove('bg-dark-surface-container', 'text-dark-on-surface-variant', 'border-dark-outline-variant');
+        btn.classList.add('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+
+        var val = btn.getAttribute('data-value');
+        if (val === 'Other' && otherWrap) {
+          otherWrap.classList.remove('hidden');
+          hidden.value = otherInput ? otherInput.value.trim() : '';
+          if (otherInput) otherInput.focus();
+        } else {
+          if (otherWrap) otherWrap.classList.add('hidden');
+          hidden.value = val;
+        }
+      });
+
+      if (otherInput) {
+        otherInput.addEventListener('input', function () {
+          if (otherWrap && !otherWrap.classList.contains('hidden')) {
+            hidden.value = otherInput.value.trim();
+          }
+        });
+      }
+    }
+
+    initChipPicker('deptPicker', 's-dept', 'deptOtherWrap', 's-dept-other');
+    initChipPicker('typePicker', 's-type');
+    initChipPicker('ctypePicker', 'c-type', 'ctypeOtherWrap', 'c-type-other');
+    initChipPicker('budgetPicker', 'c-budget');
+
+    function sendToWhatsApp(evt, type) {
+      evt.preventDefault();
+      var lines = [];
+      if (type === 'student') {
+        var name = document.getElementById('s-name').value.trim();
+        var college = document.getElementById('s-college').value.trim();
+        var dept = document.getElementById('s-dept').value.trim();
+        var ptype = document.getElementById('s-type').value.trim();
+        var topic = document.getElementById('s-topic').value.trim();
+        var phone = document.getElementById('s-phone').value.trim();
+        if (!dept || !ptype) return false;
+        lines.push("Hi Spidy-Kids, I'd like to get a student project started.");
+        lines.push('Name: ' + name);
+        lines.push('College: ' + college);
+        lines.push('Department: ' + dept);
+        lines.push('Project type: ' + ptype);
+        if (topic) lines.push('Topic: ' + topic);
+        lines.push('My WhatsApp: ' + phone);
+        closeDialog('studentDialog');
+      } else {
+        var cname = document.getElementById('c-name').value.trim();
+        var company = document.getElementById('c-company').value.trim();
+        var ctype = document.getElementById('c-type').value.trim();
+        var budget = document.getElementById('c-budget').value.trim();
+        var brief = document.getElementById('c-brief').value.trim();
+        var cphone = document.getElementById('c-phone').value.trim();
+        if (!ctype) return false;
+        lines.push("Hi Spidy-Kids, I'd like to discuss a project.");
+        lines.push('Name: ' + cname);
+        lines.push('Business/company: ' + company);
+        lines.push('What I need: ' + ctype);
+        if (budget) lines.push('Budget range: ' + budget);
+        if (brief) lines.push('Brief: ' + brief);
+        lines.push('My WhatsApp: ' + cphone);
+        closeDialog('clientDialog');
+      }
+      var url = 'https://wa.me/916379376791?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+      return false;
+    }
+  </script>
+
+
+</body></html>
